@@ -2,28 +2,44 @@ package com.spendingTracker;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class Transaction {
-   private long id;
+
+    @Override
+    public String toString() {
+        return "Transaction{" +
+                "id=" + id + "\n"+
+                ", type=" + type +"\n"+
+                ", amount=" + amount +"\n"+
+                ", date=" + date +"\n"+
+                ", category='" + category + '\'' +
+                ", description='" + description + '\'' +
+                '}';
+    }
+
+    private long id;
    private TransactionType type;
    private BigDecimal amount;
    private LocalDate date;
    private String description;
    private String category;
+    private static final AtomicLong counter = new AtomicLong(0);
 
 
-    public Transaction (long id,
+    public Transaction (
     TransactionType type,
     BigDecimal amount,
     LocalDate date, String category,
     String description
      ){
-        this.id = id;
+        this.id = counter.incrementAndGet();
         this.type = type;
-        this.amount = amount;
-        this.date = date;
-        this.category = category;
-        this.description = description;
+        setAmount(amount);
+        setDate(date);
+        setDescription(description);
+        setTransactionType(type);
+        setcategory(category);
 
     }
 
@@ -45,7 +61,7 @@ public class Transaction {
     }
     public String getDescription(){
     return description; }
-    public TransactionType ttype(){
+    public TransactionType type(){
     return type;}
 
     // Setteers ---->>>
@@ -58,17 +74,29 @@ public class Transaction {
        this.type = type ;
 
     }
-    public void setid (long id) {
-        this.id = id;
-    }
-    public void date (LocalDate date ){
+
+
+    public void setDate (LocalDate date ){
+        if(date == null){
+            throw new IllegalArgumentException("Date cannot be empty");
+        }
         this.date = date;
 
     }
-    public void category (String category){
-        this.category = category;
+    public void setcategory (String category){
+        if( category == null || category.isBlank()){
+            throw new IllegalArgumentException("Category cannot be empty");
+
+        }
+
+        this.category = category.trim();
     }
     public void setAmount ( BigDecimal amount){
+        if(amount == null || amount.compareTo(BigDecimal.ZERO)  <= 0){
+            throw new IllegalArgumentException("Amount must be Greater then zero");
+
+
+        }
         this.amount= amount;
 
     }

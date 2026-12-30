@@ -8,15 +8,15 @@ import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args){
-        Transaction t1 = new Transaction(101L ,
+        Transaction t1 = new Transaction(
             TransactionType.EXPENSE,
             new BigDecimal("500.00"),
             LocalDate.now(),
             "Food",
             "Lunch");
 
-        System.out.println(t1.ttype());
-
+        System.out.println(t1.type());
+        System.out.println(t1);
 
 }
 }
